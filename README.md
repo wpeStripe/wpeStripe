@@ -1,6 +1,6 @@
 <!-- markdownlint-disable -->
 
-# iv-viewer
+# wpeStripe
 ___
 
 A zooming and panning plugin inspired by Google Photos for your web images. It comes in two different variants. First, a react-based zooming and panning component and 2nd vanilla JS-based zooming and panning library.
@@ -41,12 +41,12 @@ yarn add react-iv-viewer
 
 Image Viewer
 ```jsx
-import { ImageViewer } from 'react-iv-viewer';
+import { wpeStripe } from 'react-iv-viewer';
 ```
 
 Fullscreen Viewer
 ```jsx
-import { FullScreenImageViewer } from 'react-iv-viewer';
+import { FullScreenwpeStripe } from 'react-iv-viewer';
 ```
 
 ## iv-viewer
@@ -80,11 +80,11 @@ yarn add iv-viewer
 ### ES6 
 Image Viewer
 ```jsx
-import ImageViewer from 'iv-viewer';
+import wpeStripe from 'iv-viewer';
 import 'iv-viewer/dist/iv-viewer.css';
 
 const container = document.querySelector('#image-container');
-const viewer = new ImageViewer(container, options);
+const viewer = new wpeStripe(container, options);
 
 viewer.load('images/low-res-img', 'images/hi-res-img');
 ```
