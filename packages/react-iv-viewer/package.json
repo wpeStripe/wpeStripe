@@ -1,4 +1,17 @@
 {
+  "name": "react-iv-viewer",
+  "author": "manav",
+  "module": "dist/react-iv-viewer.esm.js",
+  "size-limit": [
+    {
+      "path": "dist/react-iv-viewer.cjs.production.min.js",
+      "limit": "10 KB"
+    },
+    {
+      "path": "dist/react-iv-viewer.esm.js",
+      "limit": "10 KB"
+    }
+  ],
   "version": "0.1.0",
   "license": "MIT",
   "main": "dist/index.js",
@@ -35,19 +48,6 @@
     "singleQuote": true,
     "trailingComma": "es5"
   },
-  "name": "react-img-viewer",
-  "author": "manav",
-  "module": "dist/react-img-viewer.esm.js",
-  "size-limit": [
-    {
-      "path": "dist/react-img-viewer.cjs.production.min.js",
-      "limit": "10 KB"
-    },
-    {
-      "path": "dist/react-img-viewer.esm.js",
-      "limit": "10 KB"
-    }
-  ],
   "devDependencies": {
     "@size-limit/preset-small-lib": "^11.1.4",
     "@storybook/addon-essentials": "^8.1.10",
@@ -69,6 +69,7 @@
     "storybook": "^8.1.10",
     "tsdx": "^0.14.1",
     "tslib": "^2.6.3",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "iv-viewer": "^2.1.1"
   }
 }
