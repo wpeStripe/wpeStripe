@@ -1,16 +1,87 @@
 /**
  * iv-viewer - 2.2.0
  * Author : Sudhanshu Yadav
- * Copyright (c) 2019, 2023 to Sudhanshu Yadav, released under the MIT license.
+ * Copyright (c) 2019, 2024 to Sudhanshu Yadav, released under the MIT license.
  * git+https://github.com/s-yadav/iv-viewer.git
  */
 
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
   typeof define === 'function' && define.amd ? define(factory) :
-  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.ImageViewer = factory());
-})(this, (function () { 'use strict';
+  (global = global || self, global.ImageViewer = factory());
+}(this, (function () { 'use strict';
 
+  function _arrayLikeToArray(r, a) {
+    (null == a || a > r.length) && (a = r.length);
+    for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+    return n;
+  }
+  function _arrayWithHoles(r) {
+    if (Array.isArray(r)) return r;
+  }
+  function _assertThisInitialized(e) {
+    if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+    return e;
+  }
+  function _callSuper(t, o, e) {
+    return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
+  }
+  function _classCallCheck(a, n) {
+    if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
+  }
+  function _defineProperties(e, r) {
+    for (var t = 0; t < r.length; t++) {
+      var o = r[t];
+      o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o);
+    }
+  }
+  function _createClass(e, r, t) {
+    return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", {
+      writable: !1
+    }), e;
+  }
+  function _defineProperty(e, r, t) {
+    return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+      value: t,
+      enumerable: !0,
+      configurable: !0,
+      writable: !0
+    }) : e[r] = t, e;
+  }
+  function _get() {
+    return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) {
+      var p = _superPropBase(e, t);
+      if (p) {
+        var n = Object.getOwnPropertyDescriptor(p, t);
+        return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value;
+      }
+    }, _get.apply(null, arguments);
+  }
+  function _getPrototypeOf(t) {
+    return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) {
+      return t.__proto__ || Object.getPrototypeOf(t);
+    }, _getPrototypeOf(t);
+  }
+  function _inherits(t, e) {
+    if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function");
+    t.prototype = Object.create(e && e.prototype, {
+      constructor: {
+        value: t,
+        writable: !0,
+        configurable: !0
+      }
+    }), Object.defineProperty(t, "prototype", {
+      writable: !1
+    }), e && _setPrototypeOf(t, e);
+  }
+  function _isNativeReflectConstruct() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct = function () {
+      return !!t;
+    })();
+  }
   function _iterableToArrayLimit(r, l) {
     var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
     if (null != t) {
@@ -38,6 +109,9 @@
       return a;
     }
   }
+  function _nonIterableRest() {
+    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
   function ownKeys(e, r) {
     var t = Object.keys(e);
     if (Object.getOwnPropertySymbols) {
@@ -59,168 +133,43 @@
     }
     return e;
   }
-  function _classCallCheck(instance, Constructor) {
-    if (!(instance instanceof Constructor)) {
-      throw new TypeError("Cannot call a class as a function");
-    }
+  function _possibleConstructorReturn(t, e) {
+    if (e && ("object" == typeof e || "function" == typeof e)) return e;
+    if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined");
+    return _assertThisInitialized(t);
   }
-  function _defineProperties(target, props) {
-    for (var i = 0; i < props.length; i++) {
-      var descriptor = props[i];
-      descriptor.enumerable = descriptor.enumerable || false;
-      descriptor.configurable = true;
-      if ("value" in descriptor) descriptor.writable = true;
-      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
-    }
+  function _setPrototypeOf(t, e) {
+    return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) {
+      return t.__proto__ = e, t;
+    }, _setPrototypeOf(t, e);
   }
-  function _createClass(Constructor, protoProps, staticProps) {
-    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
-    if (staticProps) _defineProperties(Constructor, staticProps);
-    Object.defineProperty(Constructor, "prototype", {
-      writable: false
-    });
-    return Constructor;
+  function _slicedToArray(r, e) {
+    return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
   }
-  function _defineProperty(obj, key, value) {
-    key = _toPropertyKey(key);
-    if (key in obj) {
-      Object.defineProperty(obj, key, {
-        value: value,
-        enumerable: true,
-        configurable: true,
-        writable: true
-      });
-    } else {
-      obj[key] = value;
-    }
-    return obj;
+  function _superPropBase(t, o) {
+    for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t)););
+    return t;
   }
-  function _inherits(subClass, superClass) {
-    if (typeof superClass !== "function" && superClass !== null) {
-      throw new TypeError("Super expression must either be null or a function");
-    }
-    subClass.prototype = Object.create(superClass && superClass.prototype, {
-      constructor: {
-        value: subClass,
-        writable: true,
-        configurable: true
-      }
-    });
-    Object.defineProperty(subClass, "prototype", {
-      writable: false
-    });
-    if (superClass) _setPrototypeOf(subClass, superClass);
-  }
-  function _getPrototypeOf(o) {
-    _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) {
-      return o.__proto__ || Object.getPrototypeOf(o);
-    };
-    return _getPrototypeOf(o);
-  }
-  function _setPrototypeOf(o, p) {
-    _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) {
-      o.__proto__ = p;
-      return o;
-    };
-    return _setPrototypeOf(o, p);
-  }
-  function _isNativeReflectConstruct() {
-    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
-    if (Reflect.construct.sham) return false;
-    if (typeof Proxy === "function") return true;
-    try {
-      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-  function _assertThisInitialized(self) {
-    if (self === void 0) {
-      throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-    }
-    return self;
-  }
-  function _possibleConstructorReturn(self, call) {
-    if (call && (typeof call === "object" || typeof call === "function")) {
-      return call;
-    } else if (call !== void 0) {
-      throw new TypeError("Derived constructors may only return object or undefined");
-    }
-    return _assertThisInitialized(self);
-  }
-  function _createSuper(Derived) {
-    var hasNativeReflectConstruct = _isNativeReflectConstruct();
-    return function _createSuperInternal() {
-      var Super = _getPrototypeOf(Derived),
-        result;
-      if (hasNativeReflectConstruct) {
-        var NewTarget = _getPrototypeOf(this).constructor;
-        result = Reflect.construct(Super, arguments, NewTarget);
-      } else {
-        result = Super.apply(this, arguments);
-      }
-      return _possibleConstructorReturn(this, result);
-    };
-  }
-  function _superPropBase(object, property) {
-    while (!Object.prototype.hasOwnProperty.call(object, property)) {
-      object = _getPrototypeOf(object);
-      if (object === null) break;
-    }
-    return object;
-  }
-  function _get() {
-    if (typeof Reflect !== "undefined" && Reflect.get) {
-      _get = Reflect.get.bind();
-    } else {
-      _get = function _get(target, property, receiver) {
-        var base = _superPropBase(target, property);
-        if (!base) return;
-        var desc = Object.getOwnPropertyDescriptor(base, property);
-        if (desc.get) {
-          return desc.get.call(arguments.length < 3 ? target : receiver);
-        }
-        return desc.value;
-      };
-    }
-    return _get.apply(this, arguments);
-  }
-  function _slicedToArray(arr, i) {
-    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
-  }
-  function _arrayWithHoles(arr) {
-    if (Array.isArray(arr)) return arr;
-  }
-  function _unsupportedIterableToArray(o, minLen) {
-    if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
-    var n = Object.prototype.toString.call(o).slice(8, -1);
-    if (n === "Object" && o.constructor) n = o.constructor.name;
-    if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
-  }
-  function _arrayLikeToArray(arr, len) {
-    if (len == null || len > arr.length) len = arr.length;
-    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
-    return arr2;
-  }
-  function _nonIterableRest() {
-    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  function _toPrimitive(input, hint) {
-    if (typeof input !== "object" || input === null) return input;
-    var prim = input[Symbol.toPrimitive];
-    if (prim !== undefined) {
-      var res = prim.call(input, hint || "default");
-      if (typeof res !== "object") return res;
+  function _toPrimitive(t, r) {
+    if ("object" != typeof t || !t) return t;
+    var e = t[Symbol.toPrimitive];
+    if (void 0 !== e) {
+      var i = e.call(t, r || "default");
+      if ("object" != typeof i) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
-    return (hint === "string" ? String : Number)(input);
+    return ("string" === r ? String : Number)(t);
   }
-  function _toPropertyKey(arg) {
-    var key = _toPrimitive(arg, "string");
-    return typeof key === "symbol" ? key : String(key);
+  function _toPropertyKey(t) {
+    var i = _toPrimitive(t, "string");
+    return "symbol" == typeof i ? i : i + "";
+  }
+  function _unsupportedIterableToArray(r, a) {
+    if (r) {
+      if ("string" == typeof r) return _arrayLikeToArray(r, a);
+      var t = {}.toString.call(r).slice(8, -1);
+      return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+    }
   }
 
   // constants
@@ -228,9 +177,6 @@
   var MOUSE_WHEEL_COUNT = 5; // A mouse delta after which it should stop preventing default behaviour of mouse wheel
 
   function noop() {}
-  function preventDefault(e) {
-    e.preventDefault();
-  }
 
   // ease out method
   /*
@@ -429,10 +375,10 @@
       this.onMove = _onMove || noop;
       this.onEnd = onEnd || noop;
     }
-    _createClass(Slider, [{
+    return _createClass(Slider, [{
       key: "removeListeners",
       value:
-      // remove previous events if it's not removed
+      // remove previous events if its not removed
       // - Case when while sliding mouse moved out of document and released there
       function removeListeners() {
         if (!this.touchMoveEvent) return;
@@ -458,7 +404,6 @@
         this.removeListeners();
       }
     }]);
-    return Slider;
   }();
 
   var ImageViewer = /*#__PURE__*/function () {
@@ -518,11 +463,9 @@
           if (newLeft + imgWidth < baseRight) {
             newLeft = baseRight - imgWidth; // newLeft - (newLeft + imgWidth - baseRight)
           }
-
           if (newTop + imgHeight < baseBottom) {
             newTop = baseBottom - imgHeight; // newTop + (newTop + imgHeight - baseBottom)
           }
-
           css(image, {
             height: "".concat(imgHeight, "px"),
             width: "".concat(imgWidth, "px"),
@@ -610,7 +553,7 @@
       _defineProperty(this, "refresh", function () {
         var animate = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
         _this._calculateDimensions();
-        _this.resetZoom(animate);
+        _this.resetZoom();
       });
       var _this$_findContainerA = this._findContainerAndImageSrc(element, options),
         container = _this$_findContainerA.container,
@@ -651,7 +594,7 @@
       // store reference of imageViewer in domElement
       domElement._imageViewer = this;
     }
-    _createClass(ImageViewer, [{
+    return _createClass(ImageViewer, [{
       key: "zoomInButton",
       get: function get() {
         return this._options.hasZoomButtons ? "<div class=\"iv-button-zoom--in\" role=\"button\"></div>" : '';
@@ -918,7 +861,7 @@
           },
           onStart: function onStart(eStart) {
             var slider = _this4._sliders.zoomSlider;
-            leftOffset = sliderElm.getBoundingClientRect().left;
+            leftOffset = sliderElm.getBoundingClientRect().left + document.body.scrollLeft;
             handleWidth = parseInt(css(zoomHandle, 'width'), 10);
 
             // move the handle to current mouse position
@@ -1073,8 +1016,8 @@
           e.preventDefault();
           if (changedDelta > MOUSE_WHEEL_COUNT) return;
           var contOffset = container.getBoundingClientRect();
-          var x = e.clientX - contOffset.left;
-          var y = e.clientY - contOffset.top;
+          var x = (e.pageX || e.pageX) - (contOffset.left + document.body.scrollLeft);
+          var y = (e.pageY || e.pageY) - (contOffset.top + document.body.scrollTop);
           _this7.zoom(newZoomValue, {
             x: x,
             y: y
@@ -1083,7 +1026,7 @@
           // show the snap viewer
           _this7.showSnapView();
         };
-        this._events.scrollZoom = assignEvent(imageWrap, 'wheel', onMouseWheel);
+        this._ev = assignEvent(imageWrap, 'wheel', onMouseWheel);
       }
     }, {
       key: "_doubleTapToZoom",
@@ -1112,7 +1055,7 @@
             touchTime = 0;
           }
         };
-        this._events.doubleTapToZoom = assignEvent(imageWrap, 'click', onDoubleTap);
+        assignEvent(imageWrap, 'click', onDoubleTap);
       }
     }, {
       key: "_getImageCurrentDim",
@@ -1196,7 +1139,7 @@
           _this9._calculateDimensions();
 
           // dispatch image load event
-          if (_this9._listeners.onImageLoaded) {
+          if (_this9._listeners.onImageLoad) {
             _this9._listeners.onImageLoaded(_this9._callbackData);
           }
 
@@ -1237,7 +1180,6 @@
           _this10._elements.image = hiResImage;
           // this._calculateDimensions();
         };
-
         if (imageLoaded(hiResImage)) {
           onHighResImageLoad();
         } else {
@@ -1334,17 +1276,17 @@
           domElement = _this$_elements8.domElement;
         // destroy all the sliders
         Object.entries(this._sliders).forEach(function (_ref) {
-          var _ref2 = _slicedToArray(_ref, 2);
-            _ref2[0];
-            var slider = _ref2[1];
+          var _ref2 = _slicedToArray(_ref, 2),
+            key = _ref2[0],
+            slider = _ref2[1];
           slider.destroy();
         });
 
         // unbind all events
         Object.entries(this._events).forEach(function (_ref3) {
-          var _ref4 = _slicedToArray(_ref3, 2);
-            _ref4[0];
-            var unbindEvent = _ref4[1];
+          var _ref4 = _slicedToArray(_ref3, 2),
+            key = _ref4[0],
+            unbindEvent = _ref4[1];
           unbindEvent();
         });
 
@@ -1389,7 +1331,6 @@
         };
       }
     }]);
-    return ImageViewer;
   }();
   ImageViewer.defaults = {
     zoomValue: 100,
@@ -1409,8 +1350,6 @@
 
   var fullScreenHtml = "\n  <div class=\"iv-fullscreen-container\"></div>\n  <div class=\"iv-fullscreen-close\"></div>\n";
   var FullScreenViewer = /*#__PURE__*/function (_ImageViewer) {
-    _inherits(FullScreenViewer, _ImageViewer);
-    var _super = _createSuper(FullScreenViewer);
     function FullScreenViewer() {
       var _this;
       var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
@@ -1424,12 +1363,12 @@
       var container = fullScreenElem.querySelector('.iv-fullscreen-container');
 
       // call the ImageViewer constructor
-      _this = _super.call(this, container, _objectSpread2(_objectSpread2({}, options), {}, {
+      _this = _callSuper(this, FullScreenViewer, [container, _objectSpread2(_objectSpread2({}, options), {}, {
         refreshOnResize: false
-      }));
+      })]);
 
       // add fullScreenElem on element list
-      _defineProperty(_assertThisInitialized(_this), "hide", function () {
+      _defineProperty(_this, "hide", function () {
         // hide the fullscreen
         css(_this._elements.fullScreen, {
           display: 'none'
@@ -1445,7 +1384,8 @@
       _this._initFullScreenEvents();
       return _this;
     }
-    _createClass(FullScreenViewer, [{
+    _inherits(FullScreenViewer, _ImageViewer);
+    return _createClass(FullScreenViewer, [{
       key: "_initFullScreenEvents",
       value: function _initFullScreenEvents() {
         var fullScreen = this._elements.fullScreen;
@@ -1487,11 +1427,10 @@
         remove(fullScreen);
       }
     }]);
-    return FullScreenViewer;
   }(ImageViewer);
 
   ImageViewer.FullScreenViewer = FullScreenViewer;
 
   return ImageViewer;
 
-}));
+})));

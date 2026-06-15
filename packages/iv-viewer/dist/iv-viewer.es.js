@@ -1,27 +1,405 @@
-"use strict";
+/**
+ * iv-viewer - 2.2.0
+ * Author : Sudhanshu Yadav
+ * Copyright (c) 2019, 2024 to Sudhanshu Yadav, released under the MIT license.
+ * git+https://github.com/s-yadav/iv-viewer.git
+ */
 
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports["default"] = void 0;
-var _util = require("./util");
-var _Slider = _interopRequireDefault(require("./Slider"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _arrayWithHoles(r) {
+  if (Array.isArray(r)) return r;
+}
+function _assertThisInitialized(e) {
+  if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+  return e;
+}
+function _callSuper(t, o, e) {
+  return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
+}
+function _classCallCheck(a, n) {
+  if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties(e, r) {
+  for (var t = 0; t < r.length; t++) {
+    var o = r[t];
+    o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o);
+  }
+}
+function _createClass(e, r, t) {
+  return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", {
+    writable: !1
+  }), e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _get() {
+  return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) {
+    var p = _superPropBase(e, t);
+    if (p) {
+      var n = Object.getOwnPropertyDescriptor(p, t);
+      return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value;
+    }
+  }, _get.apply(null, arguments);
+}
+function _getPrototypeOf(t) {
+  return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) {
+    return t.__proto__ || Object.getPrototypeOf(t);
+  }, _getPrototypeOf(t);
+}
+function _inherits(t, e) {
+  if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function");
+  t.prototype = Object.create(e && e.prototype, {
+    constructor: {
+      value: t,
+      writable: !0,
+      configurable: !0
+    }
+  }), Object.defineProperty(t, "prototype", {
+    writable: !1
+  }), e && _setPrototypeOf(t, e);
+}
+function _isNativeReflectConstruct() {
+  try {
+    var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+  } catch (t) {}
+  return (_isNativeReflectConstruct = function () {
+    return !!t;
+  })();
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (null != t) {
+    var e,
+      n,
+      i,
+      u,
+      a = [],
+      f = !0,
+      o = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        f = !1;
+      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+    } catch (r) {
+      o = !0, n = r;
+    } finally {
+      try {
+        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+      } finally {
+        if (o) throw n;
+      }
+    }
+    return a;
+  }
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread2(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _possibleConstructorReturn(t, e) {
+  if (e && ("object" == typeof e || "function" == typeof e)) return e;
+  if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined");
+  return _assertThisInitialized(t);
+}
+function _setPrototypeOf(t, e) {
+  return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) {
+    return t.__proto__ = e, t;
+  }, _setPrototypeOf(t, e);
+}
+function _slicedToArray(r, e) {
+  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _superPropBase(t, o) {
+  for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t)););
+  return t;
+}
+function _toPrimitive(t, r) {
+  if ("object" != typeof t || !t) return t;
+  var e = t[Symbol.toPrimitive];
+  if (void 0 !== e) {
+    var i = e.call(t, r || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r ? String : Number)(t);
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+
+// constants
+var ZOOM_CONSTANT = 15; // increase or decrease value for zoom on mouse wheel
+var MOUSE_WHEEL_COUNT = 5; // A mouse delta after which it should stop preventing default behaviour of mouse wheel
+
+function noop() {}
+
+// ease out method
+/*
+    t : current time,
+    b : initial value,
+    c : changed value,
+    d : duration
+*/
+function easeOutQuart(t, b, c, d) {
+  t /= d;
+  t -= 1;
+  return -c * (t * t * t * t - 1) + b;
+}
+function createElement(options) {
+  var elem = document.createElement(options.tagName);
+  if (options.id) elem.id = options.id;
+  if (options.html) elem.innerHTML = options.html;
+  if (options.className) elem.className = options.className;
+  if (options.src) elem.src = options.src;
+  if (options.style) elem.style.cssText = options.style;
+  if (options.child) elem.appendChild(options.child);
+
+  // Insert before
+  if (options.insertBefore) {
+    options.parent.insertBefore(elem, options.insertBefore);
+
+    // Standard append
+  } else {
+    options.parent.appendChild(elem);
+  }
+  return elem;
+}
+
+// method to add class
+function addClass(el, className) {
+  var classNameAry = className.split(' ');
+  if (classNameAry.length > 1) {
+    classNameAry.forEach(function (classItem) {
+      return addClass(el, classItem);
+    });
+  } else if (el.classList) {
+    el.classList.add(className);
+  } else {
+    el.className += " ".concat(className); // eslint-disable-line no-param-reassign
+  }
+}
+
+// method to remove class
+function removeClass(el, className) {
+  var classNameAry = className.split(' ');
+  if (classNameAry.length > 1) {
+    classNameAry.forEach(function (classItem) {
+      return removeClass(el, classItem);
+    });
+  } else if (el.classList) {
+    el.classList.remove(className);
+  } else {
+    el.className = el.className.replace(new RegExp("(^|\\b)".concat(className.split(' ').join('|'), "(\\b|$)"), 'gi'), ' '); // eslint-disable-line no-param-reassign
+  }
+}
+
+// function to check if image is loaded
+function imageLoaded(img) {
+  return img.complete && (typeof img.naturalWidth === 'undefined' || img.naturalWidth !== 0);
+}
+function toArray(list) {
+  if (!(list instanceof NodeList || list instanceof HTMLCollection)) return [list];
+  return Array.prototype.slice.call(list);
+}
+function css(elements, properties) {
+  var elmArray = toArray(elements);
+  if (typeof properties === 'string') {
+    return window.getComputedStyle(elmArray[0])[properties];
+  }
+  elmArray.forEach(function (element) {
+    Object.keys(properties).forEach(function (key) {
+      var value = properties[key];
+      element.style[key] = value; // eslint-disable-line no-param-reassign
+    });
+  });
+
+  return undefined;
+}
+function removeCss(element, property) {
+  element.style.removeProperty(property);
+}
+function wrap(element, _ref) {
+  var _ref$tag = _ref.tag,
+    tag = _ref$tag === void 0 ? 'div' : _ref$tag,
+    className = _ref.className,
+    id = _ref.id,
+    style = _ref.style;
+  var wrapper = document.createElement(tag);
+  if (className) wrapper.className = className;
+  if (id) wrapper.id = id;
+  if (style) wrapper.style = style;
+  element.parentNode.insertBefore(wrapper, element);
+  element.parentNode.removeChild(element);
+  wrapper.appendChild(element);
+  return wrapper;
+}
+function unwrap(element) {
+  var parent = element.parentNode;
+  if (parent !== document.body) {
+    parent.parentNode.insertBefore(element, parent);
+    parent.parentNode.removeChild(parent);
+  }
+}
+function remove(elements) {
+  var elmArray = toArray(elements);
+  elmArray.forEach(function (element) {
+    element.parentNode.removeChild(element);
+  });
+}
+function clamp(num, min, max) {
+  return Math.min(Math.max(num, min), max);
+}
+function assignEvent(element, events, handler) {
+  if (typeof events === 'string') events = [events];
+  events.forEach(function (event) {
+    element.addEventListener(event, handler);
+  });
+  return function () {
+    events.forEach(function (event) {
+      element.removeEventListener(event, handler);
+    });
+  };
+}
+function getTouchPointsDistance(touches) {
+  var touch0 = touches[0];
+  var touch1 = touches[1];
+  return Math.sqrt(Math.pow(touch1.pageX - touch0.pageX, 2) + Math.pow(touch1.pageY - touch0.pageY, 2));
+}
+
+var Slider = /*#__PURE__*/function () {
+  function Slider(container, _ref) {
+    var _this = this;
+    var _onStart = _ref.onStart,
+      _onMove = _ref.onMove,
+      onEnd = _ref.onEnd,
+      isSliderEnabled = _ref.isSliderEnabled;
+    _classCallCheck(this, Slider);
+    _defineProperty(this, "startHandler", function (eStart) {
+      if (!_this.isSliderEnabled()) return;
+      _this.removeListeners();
+      eStart.preventDefault();
+      var moveHandler = _this.moveHandler,
+        endHandler = _this.endHandler,
+        onStart = _this.onStart;
+      var isTouchEvent = eStart.type === 'touchstart' || eStart.type === 'touchend';
+      _this.touchMoveEvent = isTouchEvent ? 'touchmove' : 'mousemove';
+      _this.touchEndEvent = isTouchEvent ? 'touchend' : 'mouseup';
+      _this.sx = isTouchEvent ? eStart.touches[0].clientX : eStart.clientX;
+      _this.sy = isTouchEvent ? eStart.touches[0].clientY : eStart.clientY;
+      onStart(eStart, {
+        x: _this.sx,
+        y: _this.sy
+      });
+
+      // add listeners
+      document.addEventListener(_this.touchMoveEvent, moveHandler);
+      document.addEventListener(_this.touchEndEvent, endHandler);
+      /*
+        add end handler in context menu as well.
+        As mouseup event is not trigger on context menu open
+        https://bugs.chromium.org/p/chromium/issues/detail?id=506801
+      */
+      document.addEventListener('contextmenu', endHandler);
+    });
+    _defineProperty(this, "moveHandler", function (eMove) {
+      if (!_this.isSliderEnabled()) return;
+      eMove.preventDefault();
+      var sx = _this.sx,
+        sy = _this.sy,
+        onMove = _this.onMove;
+      var isTouchEvent = _this.touchMoveEvent === 'touchmove';
+
+      // get the coordinates
+      var mx = isTouchEvent ? eMove.touches[0].clientX : eMove.clientX;
+      var my = isTouchEvent ? eMove.touches[0].clientY : eMove.clientY;
+      onMove(eMove, {
+        dx: mx - sx,
+        dy: my - sy,
+        mx: mx,
+        my: my
+      });
+    });
+    _defineProperty(this, "endHandler", function () {
+      if (!_this.isSliderEnabled()) return;
+      _this.removeListeners();
+      _this.onEnd();
+    });
+    this.container = container;
+    this.isSliderEnabled = isSliderEnabled;
+    this.onStart = _onStart || noop;
+    this.onMove = _onMove || noop;
+    this.onEnd = onEnd || noop;
+  }
+  return _createClass(Slider, [{
+    key: "removeListeners",
+    value:
+    // remove previous events if its not removed
+    // - Case when while sliding mouse moved out of document and released there
+    function removeListeners() {
+      if (!this.touchMoveEvent) return;
+      document.removeEventListener(this.touchMoveEvent, this.moveHandler);
+      document.removeEventListener(this.touchEndEvent, this.endHandler);
+      document.removeEventListener('contextmenu', this.endHandler);
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      var _this2 = this;
+      ['touchstart', 'mousedown'].forEach(function (evt) {
+        _this2.container.addEventListener(evt, _this2.startHandler);
+      });
+    }
+  }, {
+    key: "destroy",
+    value: function destroy() {
+      var _this3 = this;
+      ['touchstart', 'mousedown'].forEach(function (evt) {
+        _this3.container.removeEventListener(evt, _this3.startHandler);
+      });
+      this.removeListeners();
+    }
+  }]);
+}();
+
 var ImageViewer = /*#__PURE__*/function () {
   function ImageViewer(element) {
     var _this = this;
@@ -44,8 +422,8 @@ var ImageViewer = /*#__PURE__*/function () {
         x: containerDim.w / 2,
         y: containerDim.h / 2
       };
-      var curLeft = parseFloat((0, _util.css)(image, 'left'));
-      var curTop = parseFloat((0, _util.css)(image, 'top'));
+      var curLeft = parseFloat(css(image, 'left'));
+      var curTop = parseFloat(css(image, 'top'));
 
       // clear any panning frames
       _this._clearFrames();
@@ -59,7 +437,7 @@ var ImageViewer = /*#__PURE__*/function () {
         if (step < 16) {
           _this._frames.zoomFrame = requestAnimationFrame(zoom);
         }
-        var tickZoom = (0, _util.easeOutQuart)(step, curPerc, perc - curPerc, 16);
+        var tickZoom = easeOutQuart(step, curPerc, perc - curPerc, 16);
         // snap in at the last percent to more often land at the exact value
         // only do that at the target percent value to make the animation as smooth as possible
         if (Math.abs(perc - tickZoom) < 1) {
@@ -79,12 +457,10 @@ var ImageViewer = /*#__PURE__*/function () {
         if (newLeft + imgWidth < baseRight) {
           newLeft = baseRight - imgWidth; // newLeft - (newLeft + imgWidth - baseRight)
         }
-
         if (newTop + imgHeight < baseBottom) {
           newTop = baseBottom - imgHeight; // newTop + (newTop + imgHeight - baseBottom)
         }
-
-        (0, _util.css)(image, {
+        css(image, {
           height: "".concat(imgHeight, "px"),
           width: "".concat(imgWidth, "px"),
           left: "".concat(newLeft, "px"),
@@ -94,7 +470,7 @@ var ImageViewer = /*#__PURE__*/function () {
         _this._resizeSnapHandle(imgWidth, imgHeight, newLeft, newTop);
 
         // update zoom handle position
-        (0, _util.css)(zoomHandle, {
+        css(zoomHandle, {
           left: "".concat((tickZoom - 100) * zoomSliderLength / (maxZoom - 100), "px")
         });
 
@@ -125,13 +501,13 @@ var ImageViewer = /*#__PURE__*/function () {
         snapImageDim = _state.snapImageDim;
       var imageWidth = imgWidth || imageDim.w * zoomValue / 100;
       var imageHeight = imgHeight || imageDim.h * zoomValue / 100;
-      var imageLeft = imgLeft || parseFloat((0, _util.css)(image, 'left'));
-      var imageTop = imgTop || parseFloat((0, _util.css)(image, 'top'));
+      var imageLeft = imgLeft || parseFloat(css(image, 'left'));
+      var imageTop = imgTop || parseFloat(css(image, 'top'));
       var left = -imageLeft * snapImageDim.w / imageWidth;
       var top = -imageTop * snapImageDim.h / imageHeight;
       var handleWidth = containerDim.w * snapImageDim.w / imageWidth;
       var handleHeight = containerDim.h * snapImageDim.h / imageHeight;
-      (0, _util.css)(snapHandle, {
+      css(snapHandle, {
         top: "".concat(top, "px"),
         left: "".concat(left, "px"),
         width: "".concat(handleWidth, "px"),
@@ -152,7 +528,7 @@ var ImageViewer = /*#__PURE__*/function () {
       if (snapViewVisible || zoomValue <= 100 || !loaded) return;
       clearTimeout(_this._frames.snapViewTimeout);
       _this._state.snapViewVisible = true;
-      (0, _util.css)(snapView, {
+      css(snapView, {
         opacity: 1,
         pointerEvents: 'inherit'
       });
@@ -162,7 +538,7 @@ var ImageViewer = /*#__PURE__*/function () {
     });
     _defineProperty(this, "hideSnapView", function () {
       var snapView = _this._elements.snapView;
-      (0, _util.css)(snapView, {
+      css(snapView, {
         opacity: 0,
         pointerEvents: 'none'
       });
@@ -171,7 +547,7 @@ var ImageViewer = /*#__PURE__*/function () {
     _defineProperty(this, "refresh", function () {
       var animate = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
       _this._calculateDimensions();
-      _this.resetZoom(animate);
+      _this.resetZoom();
     });
     var _this$_findContainerA = this._findContainerAndImageSrc(element, options),
       container = _this$_findContainerA.container,
@@ -184,7 +560,7 @@ var ImageViewer = /*#__PURE__*/function () {
       container: container,
       domElement: domElement
     };
-    this._options = _objectSpread(_objectSpread({}, ImageViewer.defaults), options);
+    this._options = _objectSpread2(_objectSpread2({}, ImageViewer.defaults), options);
 
     // container for all events
     this._events = {};
@@ -212,7 +588,7 @@ var ImageViewer = /*#__PURE__*/function () {
     // store reference of imageViewer in domElement
     domElement._imageViewer = this;
   }
-  _createClass(ImageViewer, [{
+  return _createClass(ImageViewer, [{
     key: "zoomInButton",
     get: function get() {
       return this._options.hasZoomButtons ? "<div class=\"iv-button-zoom--in\" role=\"button\"></div>" : '';
@@ -246,7 +622,7 @@ var ImageViewer = /*#__PURE__*/function () {
         hiResImageSrc = domElement.getAttribute('high-res-src') || domElement.getAttribute('data-high-res-src');
 
         // wrap the image with iv-container div
-        container = (0, _util.wrap)(domElement, {
+        container = wrap(domElement, {
           className: 'iv-container iv-image-mode',
           style: {
             display: 'inline-block',
@@ -255,7 +631,7 @@ var ImageViewer = /*#__PURE__*/function () {
         });
 
         // hide the image and add iv-original-img class
-        (0, _util.css)(domElement, {
+        css(domElement, {
           opacity: 0,
           position: 'relative',
           zIndex: -1
@@ -300,7 +676,7 @@ var ImageViewer = /*#__PURE__*/function () {
       var container = this._elements.container;
 
       // add image-viewer layout elements
-      (0, _util.createElement)({
+      createElement({
         tagName: 'div',
         className: 'iv-wrap',
         html: this.imageViewHtml,
@@ -308,17 +684,17 @@ var ImageViewer = /*#__PURE__*/function () {
       });
 
       // add container class on the container
-      (0, _util.addClass)(container, 'iv-container');
+      addClass(container, 'iv-container');
 
       // if the element is static position, position it relatively
-      if ((0, _util.css)(container, 'position') === 'static') {
-        (0, _util.css)(container, {
+      if (css(container, 'position') === 'static') {
+        css(container, {
           position: 'relative'
         });
       }
 
       // save references for later use
-      this._elements = _objectSpread(_objectSpread({}, this._elements), {}, {
+      this._elements = _objectSpread2(_objectSpread2({}, this._elements), {}, {
         snapView: container.querySelector('.iv-snap-view'),
         snapImageWrap: container.querySelector('.iv-snap-image-wrap'),
         imageWrap: container.querySelector('.iv-image-wrap'),
@@ -340,7 +716,7 @@ var ImageViewer = /*#__PURE__*/function () {
       var positions, currentPos;
 
       /* Add slide interaction to image */
-      var imageSlider = new _Slider["default"](imageWrap, {
+      var imageSlider = new Slider(imageWrap, {
         isSliderEnabled: function isSliderEnabled() {
           var _this2$_state = _this2._state,
             loaded = _this2$_state.loaded,
@@ -391,8 +767,8 @@ var ImageViewer = /*#__PURE__*/function () {
             if (step <= 60) {
               _this2._frames.sliderMomentumFrame = requestAnimationFrame(momentum);
             }
-            positionX += (0, _util.easeOutQuart)(step, xDiff / 3, -xDiff / 3, 60);
-            positionY += (0, _util.easeOutQuart)(step, yDiff / 3, -yDiff / 3, 60);
+            positionX += easeOutQuart(step, xDiff / 3, -xDiff / 3, 60);
+            positionY += easeOutQuart(step, yDiff / 3, -yDiff / 3, 60);
             snapSlider.onMove(null, {
               dx: -(positionX * snapImageDim.w / imageCurrentDim.w),
               dy: -(positionY * snapImageDim.h / imageCurrentDim.h)
@@ -416,7 +792,7 @@ var ImageViewer = /*#__PURE__*/function () {
       var _this3 = this;
       var snapHandle = this._elements.snapHandle;
       var startHandleTop, startHandleLeft;
-      var snapSlider = new _Slider["default"](snapHandle, {
+      var snapSlider = new Slider(snapHandle, {
         isSliderEnabled: function isSliderEnabled() {
           return _this3._state.loaded;
         },
@@ -424,8 +800,8 @@ var ImageViewer = /*#__PURE__*/function () {
           var _this3$_frames = _this3._frames,
             slideMomentumCheck = _this3$_frames.slideMomentumCheck,
             sliderMomentumFrame = _this3$_frames.sliderMomentumFrame;
-          startHandleTop = parseFloat((0, _util.css)(snapHandle, 'top'));
-          startHandleLeft = parseFloat((0, _util.css)(snapHandle, 'left'));
+          startHandleTop = parseFloat(css(snapHandle, 'top'));
+          startHandleLeft = parseFloat(css(snapHandle, 'left'));
 
           // stop momentum on image
           clearInterval(slideMomentumCheck);
@@ -443,15 +819,15 @@ var ImageViewer = /*#__PURE__*/function () {
           var maxTop = Math.max(snapImageDim.h - snapHandleDim.h, startHandleTop);
           var minLeft = Math.min(0, startHandleLeft);
           var minTop = Math.min(0, startHandleTop);
-          var left = (0, _util.clamp)(startHandleLeft + position.dx, minLeft, maxLeft);
-          var top = (0, _util.clamp)(startHandleTop + position.dy, minTop, maxTop);
+          var left = clamp(startHandleLeft + position.dx, minLeft, maxLeft);
+          var top = clamp(startHandleTop + position.dy, minTop, maxTop);
           var imgLeft = -left * imageCurrentDim.w / snapImageDim.w;
           var imgTop = -top * imageCurrentDim.h / snapImageDim.h;
-          (0, _util.css)(snapHandle, {
+          css(snapHandle, {
             left: "".concat(left, "px"),
             top: "".concat(top, "px")
           });
-          (0, _util.css)(image, {
+          css(image, {
             left: "".concat(imgLeft, "px"),
             top: "".concat(imgTop, "px")
           });
@@ -473,14 +849,14 @@ var ImageViewer = /*#__PURE__*/function () {
       var leftOffset, handleWidth;
 
       // on zoom slider we have to follow the mouse and set the handle to its position.
-      var zoomSlider = new _Slider["default"](sliderElm, {
+      var zoomSlider = new Slider(sliderElm, {
         isSliderEnabled: function isSliderEnabled() {
           return _this4._state.loaded;
         },
         onStart: function onStart(eStart) {
           var slider = _this4._sliders.zoomSlider;
-          leftOffset = sliderElm.getBoundingClientRect().left;
-          handleWidth = parseInt((0, _util.css)(zoomHandle, 'width'), 10);
+          leftOffset = sliderElm.getBoundingClientRect().left + document.body.scrollLeft;
+          handleWidth = parseInt(css(zoomHandle, 'width'), 10);
 
           // move the handle to current mouse position
           slider.onMove(eStart);
@@ -489,7 +865,7 @@ var ImageViewer = /*#__PURE__*/function () {
           var maxZoom = _this4._options.maxZoom;
           var zoomSliderLength = _this4._state.zoomSliderLength;
           var clientX = e.clientX !== undefined ? e.clientX : e.touches[0].clientX;
-          var newLeft = (0, _util.clamp)(clientX - leftOffset - handleWidth / 2, 0, zoomSliderLength);
+          var newLeft = clamp(clientX - leftOffset - handleWidth / 2, 0, zoomSliderLength);
           var zoomValue = 100 + (maxZoom - 100) * newLeft / zoomSliderLength;
           _this4.zoom(zoomValue);
         }
@@ -504,9 +880,9 @@ var ImageViewer = /*#__PURE__*/function () {
 
       // handle window resize
       if (this._options.refreshOnResize) {
-        this._events.onWindowResize = (0, _util.assignEvent)(window, 'resize', this.refresh);
+        this._events.onWindowResize = assignEvent(window, 'resize', this.refresh);
       }
-      this._events.onDragStart = (0, _util.assignEvent)(this._elements.container, 'dragstart', _util.preventDefault);
+      this._events.onDragStart = assignEvent(this._elements.container, 'dragstart', preventDefault);
     }
   }, {
     key: "_snapViewEvents",
@@ -517,18 +893,18 @@ var ImageViewer = /*#__PURE__*/function () {
         snapView = _this$_elements2.snapView;
 
       // show snapView on mouse move
-      this._events.snapViewOnMouseMove = (0, _util.assignEvent)(imageWrap, ['touchmove', 'mousemove'], function () {
+      this._events.snapViewOnMouseMove = assignEvent(imageWrap, ['touchmove', 'mousemove'], function () {
         _this5.showSnapView();
       });
 
       // keep showing snapView if on hover over it without any timeout
-      this._events.mouseEnterSnapView = (0, _util.assignEvent)(snapView, ['mouseenter', 'touchstart'], function () {
+      this._events.mouseEnterSnapView = assignEvent(snapView, ['mouseenter', 'touchstart'], function () {
         _this5._state.snapViewVisible = false;
         _this5.showSnapView(true);
       });
 
       // on mouse leave set timeout to hide snapView
-      this._events.mouseLeaveSnapView = (0, _util.assignEvent)(snapView, ['mouseleave', 'touchend'], function () {
+      this._events.mouseLeaveSnapView = assignEvent(snapView, ['mouseleave', 'touchend'], function () {
         _this5._state.snapViewVisible = false;
         _this5.showSnapView();
       });
@@ -538,10 +914,10 @@ var ImageViewer = /*#__PURE__*/function () {
       var _this$_elements3 = this._elements,
         zoomOut = _this$_elements3.zoomOut,
         zoomIn = _this$_elements3.zoomIn;
-      this._events.zoomInClick = (0, _util.assignEvent)(zoomIn, ['click'], function () {
+      this._events.zoomInClick = assignEvent(zoomIn, ['click'], function () {
         _this5.zoom(_this5._state.zoomValue + _this5._options.zoomStep || 50);
       });
-      this._events.zoomOutClick = (0, _util.assignEvent)(zoomOut, ['click'], function () {
+      this._events.zoomOutClick = assignEvent(zoomOut, ['click'], function () {
         _this5.zoom(_this5._state.zoomValue - _this5._options.zoomStep || 50);
       });
     }
@@ -569,7 +945,7 @@ var ImageViewer = /*#__PURE__*/function () {
         var contOffset = container.getBoundingClientRect();
 
         // find distance between two touch points
-        var startDist = (0, _util.getTouchPointsDistance)(eStart.touches);
+        var startDist = getTouchPointsDistance(eStart.touches);
 
         // find the center for the zoom
         var center = {
@@ -579,7 +955,7 @@ var ImageViewer = /*#__PURE__*/function () {
         var moveListener = function moveListener(eMove) {
           // eMove.preventDefault();
 
-          var newDist = (0, _util.getTouchPointsDistance)(eMove.touches);
+          var newDist = getTouchPointsDistance(eMove.touches);
           var zoomValue = startZoomValue + (newDist - startDist) / 2;
           _this6.zoom(zoomValue, center);
         };
@@ -599,10 +975,10 @@ var ImageViewer = /*#__PURE__*/function () {
         if (events.pinchEnd) events.pinchEnd();
 
         // assign events
-        events.pinchMove = (0, _util.assignEvent)(document, 'touchmove', moveListener);
-        events.pinchEnd = (0, _util.assignEvent)(document, 'touchend', endListener);
+        events.pinchMove = assignEvent(document, 'touchmove', moveListener);
+        events.pinchEnd = assignEvent(document, 'touchend', endListener);
       };
-      this._events.pinchStart = (0, _util.assignEvent)(imageWrap, 'touchstart', onPinchStart);
+      this._events.pinchStart = assignEvent(imageWrap, 'touchstart', onPinchStart);
     }
   }, {
     key: "_scrollZoom",
@@ -625,17 +1001,17 @@ var ImageViewer = /*#__PURE__*/function () {
 
         // cross-browser wheel delta
         var delta = Math.max(-1, Math.min(1, e.wheelDelta || -e.detail || -e.deltaY));
-        var newZoomValue = zoomValue * (100 + delta * _util.ZOOM_CONSTANT) / 100;
+        var newZoomValue = zoomValue * (100 + delta * ZOOM_CONSTANT) / 100;
         if (!(newZoomValue >= 100 && newZoomValue <= _options.maxZoom)) {
           changedDelta += Math.abs(delta);
         } else {
           changedDelta = 0;
         }
         e.preventDefault();
-        if (changedDelta > _util.MOUSE_WHEEL_COUNT) return;
+        if (changedDelta > MOUSE_WHEEL_COUNT) return;
         var contOffset = container.getBoundingClientRect();
-        var x = e.clientX - contOffset.left;
-        var y = e.clientY - contOffset.top;
+        var x = (e.pageX || e.pageX) - (contOffset.left + document.body.scrollLeft);
+        var y = (e.pageY || e.pageY) - (contOffset.top + document.body.scrollTop);
         _this7.zoom(newZoomValue, {
           x: x,
           y: y
@@ -644,7 +1020,7 @@ var ImageViewer = /*#__PURE__*/function () {
         // show the snap viewer
         _this7.showSnapView();
       };
-      this._events.scrollZoom = (0, _util.assignEvent)(imageWrap, 'wheel', onMouseWheel);
+      this._ev = assignEvent(imageWrap, 'wheel', onMouseWheel);
     }
   }, {
     key: "_doubleTapToZoom",
@@ -673,7 +1049,7 @@ var ImageViewer = /*#__PURE__*/function () {
           touchTime = 0;
         }
       };
-      this._events.doubleTapToZoom = (0, _util.assignEvent)(imageWrap, 'click', onDoubleTap);
+      assignEvent(imageWrap, 'click', onDoubleTap);
     }
   }, {
     key: "_getImageCurrentDim",
@@ -700,10 +1076,10 @@ var ImageViewer = /*#__PURE__*/function () {
       var ivLoader = container.querySelector('.iv-loader');
 
       // remove old images
-      (0, _util.remove)(container.querySelectorAll('.iv-snap-image, .iv-image'));
+      remove(container.querySelectorAll('.iv-snap-image, .iv-image'));
 
       // add snapView image
-      var snapImage = (0, _util.createElement)({
+      var snapImage = createElement({
         tagName: 'img',
         className: 'iv-snap-image',
         src: imageSrc,
@@ -712,7 +1088,7 @@ var ImageViewer = /*#__PURE__*/function () {
       });
 
       // add image
-      var image = (0, _util.createElement)({
+      var image = createElement({
         tagName: 'img',
         className: 'iv-image iv-small-image',
         src: imageSrc,
@@ -723,12 +1099,12 @@ var ImageViewer = /*#__PURE__*/function () {
       // store image reference in _elements
       this._elements.image = image;
       this._elements.snapImage = snapImage;
-      (0, _util.css)(ivLoader, {
+      css(ivLoader, {
         display: 'block'
       });
 
       // keep visibility hidden until image is loaded
-      (0, _util.css)(image, {
+      css(image, {
         visibility: 'hidden'
       });
 
@@ -736,12 +1112,12 @@ var ImageViewer = /*#__PURE__*/function () {
       this.hideSnapView();
       var onImageLoad = function onImageLoad() {
         // hide the iv loader
-        (0, _util.css)(ivLoader, {
+        css(ivLoader, {
           display: 'none'
         });
 
         // show the image
-        (0, _util.css)(image, {
+        css(image, {
           visibility: 'visible'
         });
 
@@ -757,20 +1133,20 @@ var ImageViewer = /*#__PURE__*/function () {
         _this9._calculateDimensions();
 
         // dispatch image load event
-        if (_this9._listeners.onImageLoaded) {
+        if (_this9._listeners.onImageLoad) {
           _this9._listeners.onImageLoaded(_this9._callbackData);
         }
 
         // reset the zoom
         _this9.resetZoom();
       };
-      if ((0, _util.imageLoaded)(image)) {
+      if (imageLoaded(image)) {
         onImageLoad();
       } else {
         if (typeof this._events.imageLoad == 'function') {
           this._events.imageLoad();
         }
-        this._events.imageLoad = (0, _util.assignEvent)(image, 'load', onImageLoad);
+        this._events.imageLoad = assignEvent(image, 'load', onImageLoad);
       }
     }
   }, {
@@ -781,7 +1157,7 @@ var ImageViewer = /*#__PURE__*/function () {
         imageWrap = _this$_elements6.imageWrap,
         container = _this$_elements6.container;
       var lowResImg = this._elements.image;
-      var hiResImage = (0, _util.createElement)({
+      var hiResImage = createElement({
         tagName: 'img',
         className: 'iv-image iv-large-image',
         src: hiResImageSrc,
@@ -794,18 +1170,17 @@ var ImageViewer = /*#__PURE__*/function () {
       this._elements.image = container.querySelectorAll('.iv-image');
       var onHighResImageLoad = function onHighResImageLoad() {
         // remove the low size image and set this image as default image
-        (0, _util.remove)(lowResImg);
+        remove(lowResImg);
         _this10._elements.image = hiResImage;
         // this._calculateDimensions();
       };
-
-      if ((0, _util.imageLoaded)(hiResImage)) {
+      if (imageLoaded(hiResImage)) {
         onHighResImageLoad();
       } else {
         if (typeof this._events.hiResImageLoad == 'function') {
           this._events.hiResImageLoad();
         }
-        this._events.hiResImageLoad = (0, _util.assignEvent)(hiResImage, 'load', onHighResImageLoad);
+        this._events.hiResImageLoad = assignEvent(hiResImage, 'load', onHighResImageLoad);
       }
     }
   }, {
@@ -819,10 +1194,10 @@ var ImageViewer = /*#__PURE__*/function () {
         zoomHandle = _this$_elements7.zoomHandle;
 
       // calculate content width of image and snap image
-      var imageWidth = parseInt((0, _util.css)(image, 'width'), 10);
-      var imageHeight = parseInt((0, _util.css)(image, 'height'), 10);
-      var contWidth = parseInt((0, _util.css)(container, 'width'), 10);
-      var contHeight = parseInt((0, _util.css)(container, 'height'), 10);
+      var imageWidth = parseInt(css(image, 'width'), 10);
+      var imageHeight = parseInt(css(image, 'height'), 10);
+      var contWidth = parseInt(css(container, 'width'), 10);
+      var contHeight = parseInt(css(container, 'height'), 10);
       var snapViewWidth = snapView.clientWidth;
       var snapViewHeight = snapView.clientHeight;
 
@@ -844,7 +1219,7 @@ var ImageViewer = /*#__PURE__*/function () {
       };
 
       // reset image position and zoom
-      (0, _util.css)(image, {
+      css(image, {
         width: "".concat(imgWidth, "px"),
         height: "".concat(imgHeight, "px"),
         left: "".concat((contWidth - imgWidth) / 2, "px"),
@@ -860,7 +1235,7 @@ var ImageViewer = /*#__PURE__*/function () {
         w: snapWidth,
         h: snapHeight
       };
-      (0, _util.css)(snapImage, {
+      css(snapImage, {
         width: "".concat(snapWidth, "px"),
         height: "".concat(snapHeight, "px")
       });
@@ -913,18 +1288,18 @@ var ImageViewer = /*#__PURE__*/function () {
       this._clearFrames();
 
       // remove html from the container
-      (0, _util.remove)(container.querySelector('.iv-wrap'));
+      remove(container.querySelector('.iv-wrap'));
 
       // remove iv-container class from container
-      (0, _util.removeClass)(container, 'iv-container');
+      removeClass(container, 'iv-container');
 
       // remove added style from container
-      (0, _util.removeCss)(document.querySelector('html'), 'relative');
+      removeCss(document.querySelector('html'), 'relative');
 
       // if container has original image, unwrap the image and remove the class
       // which will happen when domElement is not the container
       if (domElement !== container) {
-        (0, _util.unwrap)(domElement);
+        unwrap(domElement);
       }
 
       // remove imageViewer reference from dom element
@@ -950,7 +1325,6 @@ var ImageViewer = /*#__PURE__*/function () {
       };
     }
   }]);
-  return ImageViewer;
 }();
 ImageViewer.defaults = {
   zoomValue: 100,
@@ -967,4 +1341,86 @@ ImageViewer.defaults = {
     onZoomChange: null
   }
 };
-var _default = exports["default"] = ImageViewer;
+
+var fullScreenHtml = "\n  <div class=\"iv-fullscreen-container\"></div>\n  <div class=\"iv-fullscreen-close\"></div>\n";
+var FullScreenViewer = /*#__PURE__*/function (_ImageViewer) {
+  function FullScreenViewer() {
+    var _this;
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    _classCallCheck(this, FullScreenViewer);
+    var fullScreenElem = createElement({
+      tagName: 'div',
+      className: 'iv-fullscreen',
+      html: fullScreenHtml,
+      parent: document.body
+    });
+    var container = fullScreenElem.querySelector('.iv-fullscreen-container');
+
+    // call the ImageViewer constructor
+    _this = _callSuper(this, FullScreenViewer, [container, _objectSpread2(_objectSpread2({}, options), {}, {
+      refreshOnResize: false
+    })]);
+
+    // add fullScreenElem on element list
+    _defineProperty(_this, "hide", function () {
+      // hide the fullscreen
+      css(_this._elements.fullScreen, {
+        display: 'none'
+      });
+
+      // enable scroll
+      removeCss(document.querySelector('html'), 'overflow');
+
+      // remove window event
+      _this._events.onWindowResize();
+    });
+    _this._elements.fullScreen = fullScreenElem;
+    _this._initFullScreenEvents();
+    return _this;
+  }
+  _inherits(FullScreenViewer, _ImageViewer);
+  return _createClass(FullScreenViewer, [{
+    key: "_initFullScreenEvents",
+    value: function _initFullScreenEvents() {
+      var fullScreen = this._elements.fullScreen;
+      var closeBtn = fullScreen.querySelector('.iv-fullscreen-close');
+
+      // add close button event
+      this._events.onCloseBtnClick = assignEvent(closeBtn, 'click', this.hide);
+    }
+  }, {
+    key: "show",
+    value: function show(imageSrc, hiResImageSrc) {
+      // show the element
+      css(this._elements.fullScreen, {
+        display: 'block'
+      });
+
+      // if image source is provide load image source
+      if (imageSrc) {
+        this.load(imageSrc, hiResImageSrc);
+      }
+
+      // handle window resize
+      this._events.onWindowResize = assignEvent(window, 'resize', this.refresh);
+
+      // disable scroll on html
+      css(document.querySelector('html'), {
+        overflow: 'hidden'
+      });
+    }
+  }, {
+    key: "destroy",
+    value: function destroy() {
+      var fullScreen = this._elements.fullScreen;
+
+      // destroy image viewer
+      _get(_getPrototypeOf(FullScreenViewer.prototype), "destroy", this).call(this);
+
+      // remove the element
+      remove(fullScreen);
+    }
+  }]);
+}(ImageViewer);
+
+export { FullScreenViewer, ImageViewer, ImageViewer as default };

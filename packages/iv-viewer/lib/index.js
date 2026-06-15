@@ -18,5 +18,5 @@ Object.defineProperty(exports, "ImageViewer", {
 exports["default"] = void 0;
 var _ImageViewer = _interopRequireDefault(require("./ImageViewer"));
 var _FullScreen = _interopRequireDefault(require("./FullScreen"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 var _default = exports["default"] = _ImageViewer["default"];
